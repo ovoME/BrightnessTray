@@ -324,11 +324,44 @@ namespace BrightnessTray
                         Text = m.Name,
                         Left = 12,
                         Top = 10,
-                        Width = cardW - 134,
+                        Width = cardW - 164,
                         Height = 22,
                         AutoEllipsis = true,
                         ForeColor = _palette.TextPrimary,
                         Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Regular)
+                    };
+
+                    var powerBtn = new Button
+                    {
+                        Text = "⏻",
+                        Left = cardW - 148,
+                        Top = 9,
+                        Width = 24,
+                        Height = 22,
+                        Padding = new Padding(0),
+                        FlatStyle = FlatStyle.Flat,
+                        Cursor = Cursors.Hand,
+                        BackColor = _palette.BadgeBg,
+                        ForeColor = _palette.TextSecondary,
+                        Font = new Font("Segoe UI Symbol", 8.5f),
+                        TextAlign = ContentAlignment.MiddleCenter,
+                        UseCompatibleTextRendering = true,
+                        TabStop = false
+                    };
+                    powerBtn.FlatAppearance.BorderSize = 0;
+                    powerBtn.FlatAppearance.MouseOverBackColor = _palette.ButtonHover;
+                    _toolTip.SetToolTip(powerBtn, _settings.T("关闭此显示器", "Turn off this monitor"));
+                    string mName = m.Name;
+                    powerBtn.Click += delegate
+                    {
+                        string msg = _settings.T(
+                            "确定要关闭显示器「" + mName + "」吗？\n\n警告：部分外接显示器通过 DDC/CI 关闭后，可能需要按显示器实体电源键才能重新唤醒。",
+                            "Turn off monitor \"" + mName + "\"?\n\nWarning: Some external monitors powered off via DDC/CI may require pressing the physical power button to wake up.");
+                        string cap = _settings.T("确认关闭显示器", "Confirm Turn Off Monitor");
+                        if (MessageBox.Show(msg, cap, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                        {
+                            _manager.TurnOffMonitor(monitorId);
+                        }
                     };
 
                     var badgeLbl = new Label
@@ -504,6 +537,7 @@ namespace BrightnessTray
                     presetBar.Controls.Add(addPresetBtn);
 
                     card.Controls.Add(nameLbl);
+                    card.Controls.Add(powerBtn);
                     card.Controls.Add(badgeLbl);
                     card.Controls.Add(pctLbl);
                     card.Controls.Add(pctInput);

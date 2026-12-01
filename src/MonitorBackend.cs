@@ -147,6 +147,39 @@ namespace BrightnessTray
             if (handler != null) handler(this, EventArgs.Empty);
         }
 
+        public void TurnOffMonitor(string monitorId)
+        {
+            MonitorItem target = null;
+            lock (_lock)
+            {
+                for (int i = 0; i < _monitors.Count; i++)
+                {
+                    if (_monitors[i].Id == monitorId)
+                    {
+                        target = _monitors[i];
+                        break;
+                    }
+                }
+            }
+            if (target == null) return;
+
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                if (target.IsWmi)
+                {
+                    FlyoutForm.TurnOffDisplays();
+                }
+                else
+                {
+                    // VCP 0xD6: Power Mode (4 = Off, 5 = Power off)
+                    if (!SetVCPFeature(target.PhysicalHandle, 0xD6, 4))
+                    {
+                        SetVCPFeature(target.PhysicalHandle, 0xD6, 5);
+                    }
+                }
+            });
+        }
+
         private void WriteWorkerLoop()
         {
             while (!_disposed)
