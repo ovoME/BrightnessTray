@@ -15,7 +15,6 @@ namespace BrightnessTray
         private Panel _headerPanel;
         private Label _titleLabel;
         private Button _linkBtn;
-        private Button _offBtn;
         private Button _refreshBtn;
         private Button _settingsBtn;
         private Panel _contentPanel;
@@ -39,7 +38,7 @@ namespace BrightnessTray
             KeyPreview = true;
             DoubleBuffered = true;
             AutoScaleMode = AutoScaleMode.None;
-            Width = 425;
+            Width = 370;
             Font = new Font("Microsoft YaHei UI", 9f);
 
             BuildLayout();
@@ -127,14 +126,7 @@ namespace BrightnessTray
                 RebuildMonitorList();
             };
 
-            _offBtn = CreateHeaderButton("关屏", Width - 182);
-            _offBtn.Click += delegate
-            {
-                Hide();
-                TurnOffDisplays();
-            };
-
-            _linkBtn = CreateHeaderButton("联动", Width - 240);
+            _linkBtn = CreateHeaderButton("联动", Width - 182);
             _linkBtn.Click += delegate
             {
                 _settings.LinkMonitors = !_settings.LinkMonitors;
@@ -144,7 +136,6 @@ namespace BrightnessTray
 
             _headerPanel.Controls.Add(_titleLabel);
             _headerPanel.Controls.Add(_linkBtn);
-            _headerPanel.Controls.Add(_offBtn);
             _headerPanel.Controls.Add(_refreshBtn);
             _headerPanel.Controls.Add(_settingsBtn);
 
@@ -191,12 +182,10 @@ namespace BrightnessTray
         public void ApplyLanguage()
         {
             _linkBtn.Text = _settings.T("联动", "Link");
-            _offBtn.Text = _settings.T("关屏", "Off");
             _refreshBtn.Text = _settings.T("刷新", "Refresh");
             _settingsBtn.Text = _settings.T("设置", "Settings");
 
             _toolTip.SetToolTip(_linkBtn, _settings.T("开启后拖动任意滑块将同步调节所有显示器亮度", "Sync all monitor sliders when dragging"));
-            _toolTip.SetToolTip(_offBtn, _settings.T("立即关闭显示器屏幕（移动鼠标或按键唤醒）", "Turn off displays (move mouse or press a key to wake)"));
             _toolTip.SetToolTip(_refreshBtn, _settings.T("重新扫描并刷新已连接的显示器列表", "Rescan connected monitors"));
             _toolTip.SetToolTip(_settingsBtn, _settings.T("打开设置（主题、任务栏显示、语言、快捷键、定时、自启）", "Open settings (theme, tray, language, hotkeys, schedule, startup)"));
             if (_palette != null) RebuildMonitorList();
@@ -224,7 +213,6 @@ namespace BrightnessTray
             _contentPanel.BackColor = _palette.WindowBg;
             _titleLabel.ForeColor = _palette.TextPrimary;
 
-            StyleHeaderButton(_offBtn, false);
             StyleHeaderButton(_refreshBtn, false);
             StyleHeaderButton(_settingsBtn, false);
             UpdateLinkButtonStyle();
