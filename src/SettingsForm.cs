@@ -202,7 +202,20 @@ namespace BrightnessTray
             rowRule.Controls.Add(delBtn);
             root.Controls.Add(rowRule);
 
-            // Row 6: Save / Cancel
+            // Row 6: Version & Project Link + Save / Cancel
+            var verLink = new LinkLabel
+            {
+                Text = "v1.0.0 · github.com/ovoME/BrightnessTray",
+                AutoSize = true,
+                Margin = new Padding(0, 0, 0, 10),
+                LinkBehavior = LinkBehavior.HoverUnderline
+            };
+            verLink.LinkClicked += delegate
+            {
+                try { System.Diagnostics.Process.Start("https://github.com/ovoME/BrightnessTray"); } catch { }
+            };
+            root.Controls.Add(verLink);
+
             var rowActions = new FlowLayoutPanel
             {
                 AutoSize = true,

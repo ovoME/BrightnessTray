@@ -214,6 +214,19 @@ namespace BrightnessTraySetup
             root.Controls.Add(_startupCheck);
             root.Controls.Add(_launchCheck);
 
+            var verLink = new LinkLabel
+            {
+                Text = "v1.0.0 · github.com/ovoME/BrightnessTray",
+                AutoSize = true,
+                Margin = new Padding(0, 0, 0, 12),
+                LinkBehavior = LinkBehavior.HoverUnderline
+            };
+            verLink.LinkClicked += delegate
+            {
+                try { Process.Start("https://github.com/ovoME/BrightnessTray"); } catch { }
+            };
+            root.Controls.Add(verLink);
+
             var btnRow = new FlowLayoutPanel
             {
                 AutoSize = true,
