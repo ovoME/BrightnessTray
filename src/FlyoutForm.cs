@@ -352,6 +352,7 @@ namespace BrightnessTray
                     powerBtn.FlatAppearance.MouseOverBackColor = _palette.ButtonHover;
                     _toolTip.SetToolTip(powerBtn, _settings.T("关闭此显示器", "Turn off this monitor"));
                     string mName = m.Name;
+                    string mId = m.Id;
                     powerBtn.Click += delegate
                     {
                         string msg = _settings.T(
@@ -360,7 +361,7 @@ namespace BrightnessTray
                         string cap = _settings.T("确认关闭显示器", "Confirm Turn Off Monitor");
                         if (MessageBox.Show(msg, cap, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                         {
-                            _manager.TurnOffMonitor(monitorId);
+                            _manager.TurnOffMonitor(mId);
                         }
                     };
 
