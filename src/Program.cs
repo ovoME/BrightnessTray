@@ -206,6 +206,7 @@ namespace BrightnessTray
         {
             var menu = new ContextMenuStrip();
             menu.Items.Add(_settings.T("调节亮度", "Adjust Brightness"), null, delegate { _flyout.ShowNearTray(); });
+            menu.Items.Add(_settings.T("关闭显示器", "Turn Off Displays"), null, delegate { FlyoutForm.TurnOffDisplays(); });
             menu.Items.Add(_settings.T("刷新显示器", "Refresh Monitors"), null, delegate
             {
                 _manager.RefreshMonitors();
