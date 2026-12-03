@@ -622,7 +622,8 @@ namespace BrightnessTray
 
         public void ShowNearTray()
         {
-            SyncUiFromManager();
+            _manager.RefreshMonitors();
+            RebuildMonitorList();
             PositionNearTray();
             Show();
             Activate();

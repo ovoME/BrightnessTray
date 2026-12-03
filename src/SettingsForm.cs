@@ -205,7 +205,7 @@ namespace BrightnessTray
             // Row 6: Version & Project Link + Save / Cancel
             var verLink = new LinkLabel
             {
-                Text = "v1.2.1 · github.com/ovoME/BrightnessTray",
+                Text = "v1.2.2 · github.com/ovoME/BrightnessTray",
                 AutoSize = true,
                 Margin = new Padding(0, 0, 0, 10),
                 LinkBehavior = LinkBehavior.HoverUnderline
