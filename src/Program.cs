@@ -113,6 +113,9 @@ namespace BrightnessTray
         private SettingsForm _settingsForm;
         private string _lastScheduleMinute = "";
         private Icon _currentTrayIcon;
+        private int _lastTrayBrightness = -1;
+        private string _lastTrayMode = "";
+        private bool _lastTrayDark = false;
 
         public TrayAppContext()
         {
@@ -162,6 +165,7 @@ namespace BrightnessTray
             SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
             SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
             SystemEvents.SessionEnding += OnSessionEnding;
+            SystemEvents.PowerModeChanged += OnPowerModeChanged;
 
             _flyout.VisibleChanged += delegate
             {
@@ -250,6 +254,11 @@ namespace BrightnessTray
 
         private void OnScheduleTick(object sender, EventArgs e)
         {
+            if (string.Equals(_settings.TrayDisplayMode, "Number", StringComparison.OrdinalIgnoreCase))
+            {
+                _manager.RefreshMonitors();
+            }
+
             if (!_settings.ScheduleEnabled) return;
             string nowStr = DateTime.Now.ToString("HH:mm");
             if (nowStr == _lastScheduleMinute) return;
@@ -297,13 +306,44 @@ namespace BrightnessTray
             }
         }
 
+        private void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
+        {
+            if (e.Mode == PowerModes.Resume)
+            {
+                try
+                {
+                    _flyout.BeginInvoke((MethodInvoker)delegate
+                    {
+                        _manager.RefreshMonitors();
+                        _flyout.RebuildMonitorList();
+                    });
+                }
+                catch
+                {
+                }
+            }
+        }
+
         private void UpdateTrayIcon()
         {
             var monitors = _manager.GetMonitors();
             int displayBrightness = monitors.Count > 0 ? monitors[0].Brightness : 0;
             bool darkTaskbar = AppSettings.IsTaskbarDark();
+            string mode = _settings.TrayDisplayMode ?? "Icon";
 
-            Icon nextIcon = string.Equals(_settings.TrayDisplayMode, "Number", StringComparison.OrdinalIgnoreCase)
+            if (_currentTrayIcon != null &&
+                _lastTrayBrightness == displayBrightness &&
+                _lastTrayMode == mode &&
+                _lastTrayDark == darkTaskbar)
+            {
+                return;
+            }
+
+            _lastTrayBrightness = displayBrightness;
+            _lastTrayMode = mode;
+            _lastTrayDark = darkTaskbar;
+
+            Icon nextIcon = string.Equals(mode, "Number", StringComparison.OrdinalIgnoreCase)
                 ? Win11Helper.CreateNumberTrayIcon(displayBrightness, darkTaskbar)
                 : Win11Helper.CreateSunTrayIcon(darkTaskbar);
 
@@ -326,6 +366,7 @@ namespace BrightnessTray
             SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
             SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
             SystemEvents.SessionEnding -= OnSessionEnding;
+            SystemEvents.PowerModeChanged -= OnPowerModeChanged;
             _scheduleTimer.Stop();
             _scheduleTimer.Dispose();
             _hotkeyWin.Dispose();

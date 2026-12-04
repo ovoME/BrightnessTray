@@ -216,7 +216,7 @@ namespace BrightnessTraySetup
 
             var verLink = new LinkLabel
             {
-                Text = "v1.2.2 · github.com/ovoME/BrightnessTray",
+                Text = "v1.2.3 · github.com/ovoME/BrightnessTray",
                 AutoSize = true,
                 Margin = new Padding(0, 0, 0, 12),
                 LinkBehavior = LinkBehavior.HoverUnderline
